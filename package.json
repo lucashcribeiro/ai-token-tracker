@@ -1,0 +1,22 @@
+{
+  "name": "claude-statusline",
+  "version": "1.0.0",
+  "description": "Powerful status line for Claude CLI with token usage, costs and git info",
+  "main": "bin/claude-statusline.js",
+  "bin": {
+    "claude-statusline": "./bin/claude-statusline.js"
+  },
+  "scripts": {
+    "start": "node bin/claude-statusline.js"
+  },
+  "keywords": ["ai", "tokens", "cli", "anthropic", "claude", "statusline"],
+  "author": "Lucas Ribeiro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lucashcribeiro/ai-token-tracker.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
