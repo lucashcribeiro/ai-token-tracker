@@ -88,7 +88,6 @@ function fmtPrice(p) {
 function getPrice(modelId) {
   if (!modelId) return null;
   if (PRICES[modelId]) return PRICES[modelId];
-  // Normaliza formato Bedrock: 'anthropic.claude-4-6-sonnet' → 'claude-sonnet-4-6'
   const normalized = modelId
     .replace(/^anthropic\./, '')
     .replace(/^(claude)-(\d[\d-]*)-([a-z]+)/, '$1-$3-$2');
@@ -181,7 +180,7 @@ function readTranscript(transcriptPath) {
 
     if (!foundLast) {
       out.ctxUsed        = inp + cwIn + crIn + outT;
-      out.lastTurnTokens = inp + outT; // tokens "novos" do último turno (sem releituras de cache)
+      out.lastTurnTokens = inp + outT;
       foundLast = true;
     }
     out.rawIn       += inp;
@@ -211,7 +210,6 @@ async function main() {
   let inp = {};
   try { inp = JSON.parse(raw); } catch { /* ignore */ }
 
-  // Debug: ative com CLAUDE_STATUSLINE_DEBUG=1 pra ver o payload real
   if (process.env.CLAUDE_STATUSLINE_DEBUG) {
     try { fs.writeFileSync('/tmp/claude-statusline-input.json', raw); } catch {}
   }
