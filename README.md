@@ -12,7 +12,7 @@ Uma barra de status elegante, ultraleve e informativa projetada especificamente 
 Imagine o seu terminal assim após cada comando:
 
 ```text
-MeuProjeto · Claude 3.5 Sonnet (low) │ ███░░░░░░░ 30% 60K/200K │ $0.15 · tot 55K · 2m15s · +150 -20 · cache 85% · ef $0.45/M │ ⎇ main ★1
+MeuProjeto · Opus 4.7 ~$15/M (high) · $5/$25/M │ ███░░░░░░░ 34% 68K/200K │ $0.94 · tot 3.28M · 20m · +12 -4 · cache 95% · ef $0.79/M │ ⎇ main ★1
 ```
 
 ---
@@ -76,12 +76,14 @@ Para extrair o máximo de poder, use-o em conjunto com um script que capture a s
 
 Cada segmento da barra foi projetado para fornecer o máximo de contexto com o mínimo de ruído visual:
 
-`MeuProjeto · Claude 3.5 Sonnet (low) │ ███░░░░░░░ 30% 60K/200K │ $0.15 · tot 55K · 2m15s · +150 -20 · cache 85% · ef $0.45/M │ ⎇ main ★1`
+`MeuProjeto · Opus 4.7 ~$15/M (high) · $5/$25/M │ ███░░░░░░░ 34% 68K/200K │ $0.94 · tot 3.28M · 20m · +12 -4 · cache 95% · ef $0.79/M │ ⎇ main ★1`
 
 ### 1. Identificação e Modelo
 *   **`MeuProjeto`**: Nome da pasta raiz do seu projeto.
-*   **`Claude 3.5 Sonnet`**: O modelo de IA ativo.
-*   **`(low)`**: Nível de esforço/raciocínio configurado.
+*   **`Opus 4.7`**: O modelo de IA ativo.
+*   **`~$15/M`**: Preço médio nominal do modelo — `(input + output) / 2`, só pra referência rápida.
+*   **`(high)`**: Nível de esforço/raciocínio configurado.
+*   **`$5/$25/M`**: Preço de tabela do modelo — input / output por milhão de tokens.
 
 ### 2. Janela de Contexto
 *   **`███░░░░░░░ 30%`**: Representação visual e percentual do uso da memória do chat.

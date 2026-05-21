@@ -88,7 +88,15 @@ function fmtPrice(p) {
 function getPrice(modelId) {
   if (!modelId) return null;
   if (PRICES[modelId]) return PRICES[modelId];
-  const key = Object.keys(PRICES).find(k => modelId.includes(k) || k.includes(modelId));
+  // Normaliza formato Bedrock: 'anthropic.claude-4-6-sonnet' → 'claude-sonnet-4-6'
+  const normalized = modelId
+    .replace(/^anthropic\./, '')
+    .replace(/^(claude)-(\d[\d-]*)-([a-z]+)/, '$1-$3-$2');
+  if (PRICES[normalized]) return PRICES[normalized];
+  const key = Object.keys(PRICES).find(k =>
+    modelId.includes(k) || k.includes(modelId) ||
+    normalized.includes(k) || k.includes(normalized)
+  );
   return key ? PRICES[key] : null;
 }
 
@@ -232,9 +240,14 @@ async function main() {
   const grpSep = `  ${C.dim}│${C.reset}  `;
   const subSep = ` ${C.dim}·${C.reset} `;
 
-  // Group 1: project · model [effort] · $in/$out/M
+  // Group 1: project · model ~$avg/M (effort) · $in/$out/M
   const g1bits = [`${C.bold}${C.magenta}${projectName}${C.reset}`];
+  const avgPrice = price ? (price.input + price.output) / 2 : null;
+  const avgPriceStr = avgPrice != null
+    ? ` ${C.dim}~$${Number.isInteger(avgPrice) ? avgPrice : avgPrice.toFixed(2)}/M${C.reset}`
+    : '';
   const modelStr = `${C.cyan}${modelName}${C.reset}`
+    + avgPriceStr
     + (effort ? ` ${EFFORT_COLOR[effort] || C.dim}(${effort})${C.reset}` : '');
   g1bits.push(modelStr);
   if (price) g1bits.push(`${C.dim}${fmtPrice(price)}${C.reset}`);
